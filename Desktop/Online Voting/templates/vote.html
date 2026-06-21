@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Voting</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    text-align:center;
+}
+
+.card {
+    background:white;
+    margin:40px auto;
+    padding:20px;
+    width:400px;
+    border-radius:15px;
+}
+
+button {
+    width:100%;
+    padding:10px;
+    margin:5px;
+    border:none;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    background:#007BFF;
+}
+
+.delete-btn {
+    background:red;
+}
+
+button:hover {
+    transform:scale(1.05);
+}
+
+input {
+    padding:8px;
+    width:80%;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>🗳 Voting System</h2>
+
+<h4>Welcome {{ session['user'] }}</h4>
+
+<p style="color:green;">{{ message }}</p>
+
+<!-- Voting -->
+<form method="POST">
+    {% for c in candidates %}
+        <button name="vote" value="{{ c }}">Vote {{ c }}</button>
+    {% endfor %}
+</form>
+
+<a href="/logout">Logout</a>
+
+<hr>
+
+<!-- Add Candidate -->
+<form method="POST">
+    <input type="text" name="new_candidate" placeholder="Add candidate" required>
+    <button type="submit">Add Candidate</button>
+</form>
+
+<hr>
+
+<!-- Delete Candidate -->
+<h3>Delete Candidate</h3>
+
+{% for c in candidates %}
+<form method="POST">
+    <button class="delete-btn" name="delete_candidate" value="{{ c }}">
+        ❌ Delete {{ c }}
+    </button>
+</form>
+{% endfor %}
+
+<h3>Winner: {{ winner }}</h3>
+<p>Total Votes: {{ total }}</p>
+
+<!-- Charts -->
+<canvas id="pieChart"></canvas>
+<canvas id="barChart"></canvas>
+
+<script>
+let labels = [{% for c in candidates %}"{{ c }}",{% endfor %}];
+let data = [{% for c in candidates %}{{ votes[c] }},{% endfor %}];
+
+new Chart(document.getElementById("pieChart"), {
+    type: "pie",
+    data: {
+        labels: labels,
+        datasets: [{
+            data: data,
+            backgroundColor: ["red","blue","green","orange","purple"]
+        }]
+    }
+});
+
+new Chart(document.getElementById("barChart"), {
+    type: "bar",
+    data: {
+        labels: labels,
+        datasets: [{
+            label: "Votes",
+            data: data,
+            backgroundColor: ["red","blue","green","orange","purple"]
+        }]
+    }
+});
+</script>
+
+</div>
+
+</body>
+</html>

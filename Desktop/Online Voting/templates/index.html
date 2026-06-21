@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Voting System</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.card {
+    background: white;
+    padding: 20px;
+    width: 400px;
+    border-radius: 15px;
+    text-align: center;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 5px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    background: #007BFF;
+}
+input {
+    width: 90%;
+    padding: 8px;
+    margin: 5px;
+}
+.bar {
+    background: #ddd;
+    margin: 5px;
+}
+.fill {
+    height: 10px;
+    background: green;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<h2>{{ topic }}</h2>
+
+<p style="color:green;">{{ message }}</p>
+
+<!-- Voting -->
+<form method="POST">
+    {% for c in candidates %}
+        <button name="vote" value="{{ c }}">Vote {{ c }}</button>
+    {% endfor %}
+</form>
+
+<h3>Results</h3>
+
+{% set total = votes.values() | sum %}
+
+{% for c in candidates %}
+<div class="bar">
+    {{ c }} ({{ votes[c] }})
+    <div class="fill" style="width: {{ (votes[c]/(total+1))*100 }}%"></div>
+</div>
+{% endfor %}
+
+<p>Total Votes: {{ total }}</p>
+
+<hr>
+
+<!-- Change Topic -->
+<form method="POST">
+    <input type="text" name="new_topic" placeholder="Enter new topic">
+    <button type="submit">Change Topic</button>
+</form>
+
+<!-- Add Candidate -->
+<form method="POST">
+    <input type="text" name="new_candidate" placeholder="Add candidate">
+    <button type="submit">Add Candidate</button>
+</form>
+
+<!-- Reset -->
+<form method="POST">
+    <button name="reset">Reset Votes</button>
+</form>
+
+</div>
+
+</body>
+</html>
